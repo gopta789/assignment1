@@ -1,0 +1,80 @@
+{
+  "info": {
+    "name": "ETR - Order Execution Engine",
+    "description": "API collection for testing Order Execution Engine endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Execute Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tokenIn\": \"SOL\",\n  \"tokenOut\": \"USDC\",\n  \"amount\": 1.5,\n  \"type\": \"MARKET\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/orders/execute",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "api",
+                "orders",
+                "execute"
+              ]
+            },
+            "description": "Submit a new order for execution\n\nRequired fields:\n- tokenIn: Source token (e.g., SOL, ETH)\n- tokenOut: Destination token (e.g., USDC, USDT)\n- amount: Amount to swap\n- type: Order type (MARKET, LIMIT, etc.)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "WebSocket",
+      "item": [
+        {
+          "name": "Watch Order Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "ws://localhost:3000/ws/orders/{{orderId}}",
+              "protocol": "ws",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "ws",
+                "orders",
+                "{{orderId}}"
+              ]
+            },
+            "description": "Connect to WebSocket to receive real-time order status updates\n\nReplace {{orderId}} with the orderId received from Execute Order endpoint\n\nYou'll receive messages like:\n{\n  \"status\": \"pending\",\n  \"txHash\": null,\n  \"error\": null\n}\n\nStatus values: pending, completed, failed"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "orderId",
+      "value": "",
+      "type": "string",
+      "description": "Order ID from Execute Order response - paste here for WebSocket testing"
+    }
+  ]
+}
